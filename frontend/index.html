@@ -1,1 +1,298 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mutation Testing Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b1120;
+            color: white;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 240px;
+            background: #111827;
+            padding: 25px 18px;
+            border-right: 1px solid #273449;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: bold;
+            color: #60a5fa;
+            margin-bottom: 40px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 14px;
+            margin-bottom: 10px;
+            color: #aab6c8;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #1e3a5f;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .header h1 {
+            font-size: 26px;
+        }
+
+        .header button, .run-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: #172235;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #26364d;
+        }
+
+        .card p {
+            color: #9caec5;
+            margin-bottom: 15px;
+        }
+
+        .card h2 {
+            font-size: 30px;
+            color: #60a5fa;
+        }
+
+        .panel {
+            background: #172235;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #26364d;
+            margin-bottom: 25px;
+        }
+
+        .panel h2 {
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #344258;
+        }
+
+        th {
+            color: #60a5fa;
+        }
+
+        .status {
+            color: #4ade80;
+        }
+
+        .run-btn {
+            margin-top: 20px;
+        }
+
+        #message {
+            margin-top: 15px;
+            color: #60a5fa;
+        }
+
+        @media(max-width: 900px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+            }
+
+            .main {
+                padding: 18px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo">⚡ MutationTest</div>
+
+        <a href="#" class="active">📊 Dashboard</a>
+        <a href="#projects">📁 Projects</a>
+        <a href="#testing">🧪 Mutation Testing</a>
+        <a href="#results">📈 Test Results</a>
+        <a href="#reports">📄 Reports</a>
+        <a href="#settings">⚙️ Settings</a>
+    </aside>
+
+    <main class="main">
+
+        <div class="header">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Intelligent Microservice Mutation Testing</p>
+            </div>
+
+            <button onclick="runTest()">Run Mutation Test</button>
+        </div>
+
+        <section class="cards">
+
+            <div class="card">
+                <p>Total Tests</p>
+                <h2>120</h2>
+            </div>
+
+            <div class="card">
+                <p>Total Mutants</p>
+                <h2>85</h2>
+            </div>
+
+            <div class="card">
+                <p>Killed Mutants</p>
+                <h2>68</h2>
+            </div>
+
+            <div class="card">
+                <p>Mutation Score</p>
+                <h2>80%</h2>
+            </div>
+
+        </section>
+
+        <section class="panel" id="projects">
+            <h2>Project Overview</h2>
+
+            <p>Project: Intelligent Microservice Mutation Testing</p>
+            <p>Technology: Python, FastAPI, Pytest</p>
+            <p>Project Status: <span class="status">Active</span></p>
+        </section>
+
+        <section class="panel" id="testing">
+            <h2>Mutation Testing</h2>
+
+            <p>Execute mutation testing to evaluate the quality
+               of your microservice test cases.</p>
+
+            <button class="run-btn" onclick="runTest()">
+                Start Testing
+            </button>
+
+            <p id="message"></p>
+        </section>
+
+        <section class="panel" id="results">
+            <h2>Recent Test Results</h2>
+
+            <table>
+                <tr>
+                    <th>Service</th>
+                    <th>Tests</th>
+                    <th>Mutants</th>
+                    <th>Status</th>
+                </tr>
+
+                <tr>
+                    <td>Product Service</td>
+                    <td>45</td>
+                    <td>30</td>
+                    <td class="status">Completed</td>
+                </tr>
+
+                <tr>
+                    <td>Order Service</td>
+                    <td>40</td>
+                    <td>25</td>
+                    <td class="status">Completed</td>
+                </tr>
+
+                <tr>
+                    <td>Payment Service</td>
+                    <td>35</td>
+                    <td>30</td>
+                    <td class="status">Completed</td>
+                </tr>
+            </table>
+        </section>
+
+        <section class="panel" id="reports">
+            <h2>Reports</h2>
+            <p>Mutation testing reports will appear here.</p>
+        </section>
+
+        <section class="panel" id="settings">
+            <h2>Settings</h2>
+            <p>Project configuration and preferences.</p>
+        </section>
+
+    </main>
+
+    <script>
+        function runTest() {
+            document.getElementById("message").innerText =
+                "Testing interface ready. Backend connection is coming next!";
+        }
+    </script>
+
+</body>
+</html>
+
