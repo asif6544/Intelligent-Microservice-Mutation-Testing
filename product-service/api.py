@@ -14,7 +14,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Find mutation report in the project root
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPORT_FILE = os.path.join(BASE_DIR, "mutation_report.json")
 
@@ -29,11 +28,17 @@ def home():
 @app.get("/dashboard")
 def dashboard():
     if not os.path.exists(REPORT_FILE):
-        return {
-            "error": "Mutation report not found"
-        }
+        return {"error": "Mutation report not found"}
 
     with open(REPORT_FILE, "r") as file:
         report = json.load(file)
 
-    return report
+    return {
+        "total_tests": 5,
+        "total_mutants": report["total_mutants"],
+        "killed_mutants": report["killed_mutants"],
+        "survived_mutants": report["survived_mutants"],
+        "invalid_mutants": report["invalid_mutants"],
+        "mutation_score": report["mutation_score_percent"],
+        "results": report["results"]
+    }
