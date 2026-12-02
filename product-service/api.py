@@ -1,6 +1,8 @@
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+import json
+import os
 
 app = FastAPI(title="Mutation Testing API")
 
@@ -12,17 +14,26 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Find mutation report in the project root
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPORT_FILE = os.path.join(BASE_DIR, "mutation_report.json")
+
+
 @app.get("/")
 def home():
     return {
         "message": "Mutation Testing API is running"
     }
 
+
 @app.get("/dashboard")
 def dashboard():
-    return {
-        "total_tests": 120,
-        "total_mutants": 85,
-        "killed_mutants": 68,
-        "mutation_score": 80
-    }
+    if not os.path.exists(REPORT_FILE):
+        return {
+            "error": "Mutation report not found"
+        }
+
+    with open(REPORT_FILE, "r") as file:
+        report = json.load(file)
+
+    return report
