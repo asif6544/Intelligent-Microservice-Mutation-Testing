@@ -1,36 +1,28 @@
+
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI(title="Product Service")
+app = FastAPI(title="Mutation Testing API")
 
-
-products = [
-    {
-        "id": 1,
-        "name": "Laptop",
-        "price": 55000
-    },
-    {
-        "id": 2,
-        "name": "Mouse",
-        "price": 800
-    }
-]
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 @app.get("/")
 def home():
-    return {"message": "Product Service is running"}
+    return {
+        "message": "Mutation Testing API is running"
+    }
 
-
-@app.get("/products")
-def get_products():
-    return products
-
-
-@app.get("/products/{product_id}")
-def get_product(product_id: int):
-    for product in products:
-        if product["id"] == product_id:
-            return product
-
-    return {"message": "Product not found"}
+@app.get("/dashboard")
+def dashboard():
+    return {
+        "total_tests": 120,
+        "total_mutants": 85,
+        "killed_mutants": 68,
+        "mutation_score": 80
+    }
